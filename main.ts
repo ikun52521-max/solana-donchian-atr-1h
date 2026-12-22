@@ -275,7 +275,9 @@ class Bot {
         candidates.push([(close - channelHigh) / st.atr, symbol]);
       }
     }
-    candidates.sort((a, b) => b[0] - a[0]);
+    // Strongest breakout first; symbol order breaks exact ties so the
+    // choice never depends on map or arrival ordering.
+    candidates.sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1));
 
     for (const [, symbol] of candidates) {
       if (openSlots <= 0 || orders.length >= this.maxOrders) break;
