@@ -17,7 +17,7 @@ bars-replay line protocol directly on stdin/stdout: a `hello` line, one
 ## Run it
 
 ```sh
-python3 main.py
+node main.ts
 ```
 
 ---
